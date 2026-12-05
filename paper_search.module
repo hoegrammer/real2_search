@@ -6,6 +6,8 @@
  */
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\views\ViewExecutable;
+use Drupal\views\Plugin\views\query\QueryPluginBase;
 
 /**
  * Implements hook_form_FORM_ID_alter() for views_exposed_form.
@@ -53,4 +55,39 @@ function paper_search_preprocess_views_view(array &$variables) {
   $before = $variables['attachment_before'] ?? [];
   $variables['attachment_before'] = array_merge(['paper_search_header' => $variables['header']], (array) $before);
   $variables['header'] = [];
+}
+
+/**
+ * Implements hook_views_query_alter().
+ *
+ * Author search matches the field_authors term name OR field_main_author.
+ */
+function paper_search_views_query_alter(ViewExecutable $view, QueryPluginBase $query) {
+  if ($view->id() !== 'paper_search' || !isset($view->filter['author_name'])) {
+    return;
+  }
+  $filter = $view->filter['author_name'];
+  $value = is_string($filter->value) ? trim($filter->value) : '';
+  if ($value === '') {
+    return;
+  }
+
+  $db = \Drupal::database();
+  $term_field = $filter->tableAlias . '.' . $filter->realField;
+
+  foreach ($query->where as &$group) {
+    foreach ($group['conditions'] as $i => $condition) {
+      if (is_string($condition['field']) && $condition['field'] === $term_field) {
+        $main_author = $db->select('node__field_main_author', 'ma')
+          ->fields('ma', ['entity_id'])
+          ->condition('ma.field_main_author_value', $db->escapeLike($value), 'LIKE');
+
+        $or = $db->condition('OR')
+          ->condition($term_field, $db->escapeLike($value), 'LIKE')
+          ->condition('node_field_data.nid', $main_author, 'IN');
+
+        $group['conditions'][$i] = ['field' => $or, 'value' => NULL, 'operator' => NULL];
+      }
+    }
+  }
 }
