@@ -1,0 +1,56 @@
+<?php
+
+/**
+ * @file
+ * Paper search: plain-name autocomplete on the paper_search view.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_form_FORM_ID_alter() for views_exposed_form.
+ */
+function paper_search_form_views_exposed_form_alter(array &$form, FormStateInterface $form_state) {
+  $view = $form_state->get('view');
+  if (!$view || $view->id() !== 'paper_search') {
+    return;
+  }
+
+  // Exposed filter identifier => vocabulary machine name.
+  $fields = [
+    'author' => 'authors',
+    'keyword' => 'real2_keywords',
+  ];
+  foreach ($fields as $key => $vid) {
+    if (isset($form[$key])) {
+      $form[$key]['#autocomplete_route_name'] = 'paper_search.term_autocomplete';
+      $form[$key]['#autocomplete_route_parameters'] = ['vid' => $vid];
+      $form[$key]['#attributes']['class'][] = 'paper-search-term';
+    }
+  }
+
+  // Boxes that get a clear (×) button.
+  foreach (['author', 'keyword', 'title'] as $key) {
+    if (isset($form[$key])) {
+      $form[$key]['#attributes']['class'][] = 'paper-search-clearable';
+    }
+  }
+
+  $form['#attached']['library'][] = 'paper_search/autosubmit';
+}
+
+/**
+ * Implements hook_preprocess_views_view().
+ *
+ * Views prints the header (Resources heading and count) above the search
+ * form. Move it into the slot that is printed after the form.
+ */
+function paper_search_preprocess_views_view(array &$variables) {
+  $view = $variables['view'];
+  if ($view->id() !== 'paper_search' || $view->current_display !== 'page_1' || empty($variables['header'])) {
+    return;
+  }
+  $before = $variables['attachment_before'] ?? [];
+  $variables['attachment_before'] = array_merge(['paper_search_header' => $variables['header']], (array) $before);
+  $variables['header'] = [];
+}

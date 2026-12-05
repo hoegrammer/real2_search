@@ -1,0 +1,7 @@
+paper_search.term_autocomplete:
+  path: '/paper-search/autocomplete/{vid}'
+  defaults:
+    _controller: '\Drupal\paper_search\Controller\TermAutocompleteController::handle'
+  requirements:
+    _permission: 'access content'
+    vid: 'authors|real2_keywords'

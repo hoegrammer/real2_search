@@ -1,0 +1,11 @@
+autosubmit:
+  js:
+    js/autosubmit.js: {}
+  css:
+    component:
+      css/paper-search.css: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
+    - core/once
+    - core/drupal.autocomplete

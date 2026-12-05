@@ -1,0 +1,6 @@
+/* Layout is set inline by js/autosubmit.js; this only adds hover/focus. */
+.paper-search-field .paper-search-clear:hover,
+.paper-search-field .paper-search-clear:focus {
+  background: #e6e6e6 !important;
+  color: #000 !important;
+}
