@@ -920,7 +920,7 @@ display:
           admin_label: Heading
           plugin_id: text_custom
           empty: true
-          content: '<h2>Suppoering Theory</h2>'
+          content: '<h2>Supporting Theory</h2>'
           tokenize: false
         result:
           id: result
