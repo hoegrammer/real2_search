@@ -66,7 +66,7 @@
           'position:absolute', 'top:50%', 'right:0.5rem', 'transform:translateY(-50%)',
           'width:1.5rem', 'height:1.5rem', 'min-width:0', 'min-height:0',
           'margin:0', 'padding:0', 'border:0', 'border-radius:50%', 'box-shadow:none',
-          'background:transparent', 'color:#666', 'font-size:1.25rem', 'line-height:1.5rem',
+          'background:transparent', 'color:#666', 'font-size:2.5rem', 'line-height:1.5rem',
           'text-align:center', 'cursor:pointer', 'z-index:2',
         ].map((rule) => `${rule} !important`).join(';');
         wrapper.appendChild(button);
