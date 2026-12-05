@@ -78,9 +78,10 @@ function paper_search_views_query_alter(ViewExecutable $view, QueryPluginBase $q
   foreach ($query->where as &$group) {
     foreach ($group['conditions'] as $i => $condition) {
       if (is_string($condition['field']) && $condition['field'] === $term_field) {
-        $main_author = $db->select('node__field_main_authors', 'ma')
-          ->fields('ma', ['entity_id'])
-          ->condition('ma.field_main_authors_value', $db->escapeLike($value), 'LIKE');
+	$main_author = $db->select('node__field_main_authors', 'ma');
+        $main_author->innerJoin('taxonomy_term_field_data', 'mat', 'mat.tid = ma.field_main_authors_target_id');
+        $main_author->fields('ma', ['entity_id'])
+          ->condition('mat.name', $db->escapeLike($value), 'LIKE');
 
         $or = $db->condition('OR')
           ->condition($term_field, $db->escapeLike($value), 'LIKE')
