@@ -8,6 +8,8 @@
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\views\ViewExecutable;
 use Drupal\views\Plugin\views\query\QueryPluginBase;
+use Drupal\Core\Database\Query\AlterableInterface;
+use Drupal\Core\Database\Query\SelectInterface;
 
 /**
  * Implements hook_form_FORM_ID_alter() for views_exposed_form.
@@ -91,4 +93,21 @@ function paper_search_views_query_alter(ViewExecutable $view, QueryPluginBase $q
       }
     }
   }
+}
+
+/**
+ * Implements hook_query_TAG_alter() for views_paper_search.
+ *
+ * Drops the term IDs Views adds for the author/keyword relationships, so
+ * DISTINCT returns one row per paper.
+ */
+function paper_search_query_views_paper_search_alter(AlterableInterface $query) {
+  if (!$query instanceof SelectInterface) {
+    return;
+  }
+  $fields = &$query->getFields();
+  unset(
+    $fields['taxonomy_term_field_data_node__field_authors_tid'],
+    $fields['taxonomy_term_field_data_node__field_keywords_tid']
+  );
 }
