@@ -60,7 +60,7 @@ function paper_search_preprocess_views_view(array &$variables) {
 /**
  * Implements hook_views_query_alter().
  *
- * Author search matches the field_authors term name OR field_main_author.
+ * Author search matches the field_authors term name OR field_main_authors.
  */
 function paper_search_views_query_alter(ViewExecutable $view, QueryPluginBase $query) {
   if ($view->id() !== 'paper_search' || !isset($view->filter['author_name'])) {
@@ -78,9 +78,9 @@ function paper_search_views_query_alter(ViewExecutable $view, QueryPluginBase $q
   foreach ($query->where as &$group) {
     foreach ($group['conditions'] as $i => $condition) {
       if (is_string($condition['field']) && $condition['field'] === $term_field) {
-        $main_author = $db->select('node__field_main_author', 'ma')
+        $main_author = $db->select('node__field_main_authors', 'ma')
           ->fields('ma', ['entity_id'])
-          ->condition('ma.field_main_author_value', $db->escapeLike($value), 'LIKE');
+          ->condition('ma.field_main_authors_value', $db->escapeLike($value), 'LIKE');
 
         $or = $db->condition('OR')
           ->condition($term_field, $db->escapeLike($value), 'LIKE')
