@@ -393,7 +393,7 @@ display:
           field: area_text_custom
           plugin_id: text_custom
           empty: true
-          content: 'No resources found.'
+          content: 'None found.'
           tokenize: false
       sorts:
         field_main_author_value:
@@ -676,7 +676,7 @@ display:
           admin_label: Heading
           plugin_id: text_custom
           empty: true
-          content: '<h2>Resources</h2>'
+          content: '<h2>Core Studies</h2>'
           tokenize: false
         result:
           id: result
@@ -747,7 +747,7 @@ display:
           field: area_text_custom
           plugin_id: text_custom
           empty: true
-          content: 'No theory found.'
+          content: 'None found.'
           tokenize: false
       filters:
         status:
@@ -920,7 +920,7 @@ display:
           admin_label: Heading
           plugin_id: text_custom
           empty: true
-          content: '<h2>Theory</h2>'
+          content: '<h2>Suppoering Theory</h2>'
           tokenize: false
         result:
           id: result
