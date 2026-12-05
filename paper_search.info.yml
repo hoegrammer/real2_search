@@ -3,3 +3,8 @@ type: module
 description: Plain-name autocomplete and click-to-search for the paper search view.
 core_version_requirement: ^10 || ^11
 package: Custom
+dependencies:
+  - drupal:node
+  - drupal:taxonomy
+  - drupal:views
+  - yearonly:yearonly
